@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  python-manager:
+    build: .
+    container_name: python-manager
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./logs:/app/logs
+      - ./scripts:/app/scripts
+      - ./py_manager/config.json:/app/py_manager/config.json
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    networks:
+      - python-manager-network
+
+networks:
+  python-manager-network:
+    driver: bridge
